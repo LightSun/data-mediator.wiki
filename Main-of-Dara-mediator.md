@@ -16,27 +16,87 @@ generate code for you.
 Will support
 * data cache (doing).
 
-
-Here is a simple definition of data entity.
+# Quick start.
+- 1, add apt to your root project.
+```java
+ classpath 'com.neenbedankt.gradle.plugins:android-apt:1.8'
+```
+- 2, in app module. add apt plguin.
+```java
+apply plugin: 'com.neenbedankt.android-apt'
+```
+- 3, add dependencies.
+```java
+dependencies {
+    //......
+    compile 'com.heaven7.java.data.mediator:data-mediator:<see release>'
+    compile 'com.heaven7.java.data.mediator.annotation:data-mediator-annotations:<see release>'
+    apt 'com.heaven7.java.data.mediator.compiler:data-mediator-compiler:<see release>'
+    apt 'com.squareup:javapoet:1.9.0'
+    
+    // if you need gson annotation。please add dependencies for gson。like
+    compile "com.google.code.gson:gson:2.7"
+}
+```
+- 4, start define your data module.
+let we think if we want define a student which has properties of 'age', 'name','id' .
+and need to implements 'Serializable' and 'Parcelable'.
+here is the simple define demo:
 ```java
 @Fields({
-        @Field(propName = "name", seriaName = "heaven7", type = String.class),
-        @Field(propName = "test_object", seriaName = "test_object",
-                flags = FLAG_EXPOSE_DEFAULT | FLAG_EXPOSE_SERIALIZE_FALSE, type = Object.class),
-        @Field(propName = "test_Format", seriaName = "test_Format", flags = 1, type = Double.class),
-        @Field(propName = "test_int", seriaName = "test_int", type = int.class,
-                flags = FLAG_EXPOSE_DEFAULT | FLAG_COPY | FLAG_RESET),
-        @Field(propName = "test_list", seriaName = "test_list", type = long.class, complexType = COMPLEXT_LIST,
-                flags = FLAG_RESET | FLAG_SHARE | FLAG_SNAP),
-        @Field(propName = "test_array", seriaName = "test_array", type = String.class,
-                complexType = COMPLEXT_ARRAY,
-                flags = FLAG_RESET | FLAG_SHARE | FLAG_SNAP
-        ),
+        @Field(propName = "age" , type = int.class, flags = FLAGS_ALL_SCOPES),
+        @Field(propName = "name" , type = String.class, flags = FLAGS_ALL_SCOPES),
+        @Field(propName = "id" , type = long.class, flags = FLAGS_ALL_SCOPES),
 })
-public interface StudentBind extends ICopyable, IResetable, IShareable, ISnapable {
+public interface Student extends Serializable, Parcelable{
 }
- 
 ```
+- 5, click the toolbar icon of android studio.
+ ![make project](res/as_make_project.png)
+ then it will auto generate code.
+
+- 6, sample of Student(StudentModule). comese from [TestDoubleBindActivity](https://github.com/LightSun/data-mediator/blob/master/Data-mediator-demo/app/src/main/java/com/heaven7/data/mediator/demo/activity/TestDoubleBindActivity.java)）
+```java
+/**
+ * double bind demo
+ */
+public class TestDoubleBindActivity extends AppCompatActivity {
+
+    @BindView(R.id.tv_desc)
+    TextView mTv_desc;
+
+    DataMediator<StudentModule> mMediator;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        ButterKnife.bind(this);
+
+        //create mediator for data module
+        mMediator = DataMediatorFactory.createDataMediator(StudentModule.class);
+        //double bind
+        DoubleBindUtil.bindDouble(mMediator, mTv_desc, "name");
+
+        mMediator.getDataProxy().setName("heaven7");
+    }
+
+//set text for 'TextView' and it will auto change property of module data.
+    @OnClick(R.id.bt_set_text_on_TextView)
+    public void onClickSetTextOnTextView(View v){
+        mTv_desc.setText("set by set_text_on_TextView");
+    }
+
+//set the property of data . it will auto change the text of 'TextView'
+    @OnClick(R.id.bt_set_text_on_mediator)
+    public void onClickSetTextOnMediator(View v){
+        mMediator.getDataProxy().setName("set_text_on_mediator");
+    }
+
+}
+```
+
+
 For documentation and additional information see [the wiki](https://github.com/LightSun/data-mediator/wiki).
 
 
