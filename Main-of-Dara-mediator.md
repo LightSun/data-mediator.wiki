@@ -5,15 +5,15 @@ auto generate code for data/entity on java or android platform  which uses annot
 generate code for you.
 
 * auto generate interface and impl class which can implements Serializable and Parcelable(android).
-* auto generate set and get methods for data
+* auto generate set , get methods and toString for data.
 * Field: support generate field annoattion for 'Google-Gson'.
 * Field: support multi type , primitive and with it's box. String, and any object type. The sample as Array and List.
 * Field: support multi scope. like: Reset, Copy, Snap, Share, Parcelable.
 * support depend or extends another data module. (extends only support one.)
+* auto generate proxy(medaitor) class for listen the data change. 
+* double bind for android. 
 
 Will support
-* auto generate proxy(medaitor) class for listen the data change. (doing)
-* double bind for android. (doing).
 * data cache (doing).
 
 
