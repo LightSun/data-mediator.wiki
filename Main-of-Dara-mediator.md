@@ -52,7 +52,7 @@ public interface Student extends Serializable, Parcelable{
 }
 ```
 - 5, click the toolbar icon of android studio.
- ![make project](res/as_make_project.png)
+ ![make project](https://github.com/LightSun/data-mediator/blob/master/res/as_make_project.png)
  then it will auto generate code.
 
 - 6, sample of Student(StudentModule). comese from [TestDoubleBindActivity](https://github.com/LightSun/data-mediator/blob/master/Data-mediator-demo/app/src/main/java/com/heaven7/data/mediator/demo/activity/TestDoubleBindActivity.java)）
