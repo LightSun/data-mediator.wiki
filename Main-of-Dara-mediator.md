@@ -12,6 +12,9 @@ generate code for you.
 * support depend or extends another data module. (extends only support one.)
 * auto generate proxy(medaitor) class for listen the data change. 
 * double bind for android. 
+* support chain call. eg:
+```java
+```
 
 Will support
 * data cache (doing).
