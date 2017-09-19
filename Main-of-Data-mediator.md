@@ -14,6 +14,15 @@ generate code for you.
 * double bind for android. 
 * support chain call. eg:
 ```java
+ DataMediator<StudentModule> mediator = DataMediatorFactory.createDataMediator(StudentModule.class);    
+        mediator.getDataProxy()
+                .setName(null)
+                .setAge(0)
+                .setId(0);
+
+        mediator.getData().setName(null)
+                .setAge(0)
+                .setId(0);
 ```
 
 Will support
